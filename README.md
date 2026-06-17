@@ -1,42 +1,74 @@
 # 文件批处理工具箱
 
-Windows 桌面文件批处理利器，一行命令搞定批量操作。
+Windows 桌面批处理利器，一行命令完成文件重命名、图片压缩、格式转换、重复查找。
 
-## 功能
+## 功能清单
 
-| 命令 | 描述 | 示例 |
-|------|------|------|
-| `rename` | 批量重命名 | 序号重排、日期前缀、关键词替换 |
-| `compress` | 图片批量压缩 | 按质量压缩、限制尺寸，自动建输出文件夹 |
-| `convert` | 文件格式转换 | xlsx↔csv、json→csv |
-| `dupes` | 重复文件查找 | MD5 精确比对，显示可释放空间 |
-
-## 快速开始
-
-```bash
-pip install Pillow pandas openpyxl
-python file_boss.py
-```
+| 命令 | 做什么 | 典型场景 |
+|------|--------|---------|
+| `rename` | 批量重命名 | 照片加序号、删文件名中的广告词、按日期整理 |
+| `compress` | 批量压缩图片 | 照片太大要缩小体积，限制尺寸方便上传 |
+| `convert` | 格式互转 | Excel→CSV、CSV→Excel、JSON→CSV |
+| `dupes` | 查找重复文件 | 清理磁盘空间，找出重复照片/文档 |
 
 ## 使用示例
 
+### 批量重命名
+
 ```bash
-# 按序号重命名
+# 按序号重命名，三位补零
 python file_boss.py rename ./photos 旅行_{n:03}
 
 # 删除文件名中的"副本"
 python file_boss.py rename ./docs 副本|
 
-# 压缩图片，质量70，最大宽度1200
-python file_boss.py compress ./images 70 1200
+# 加日期前缀
+python file_boss.py rename ./reports {date}_{name}
+```
 
-# Excel 转 CSV
+### 图片压缩
+
+```bash
+# 压缩质量70，输出到新文件夹
+python file_boss.py compress ./photos 70
+
+# 加尺寸限制，宽度超1200等比缩放
+python file_boss.py compress ./photos 70 1200
+```
+
+### 格式转换
+
+```bash
+# Excel 批量转 CSV
 python file_boss.py convert ./reports csv
 
-# 查找重复文件
-python file_boss.py dupes ./downloads
+# CSV 转 Excel
+python file_boss.py convert ./data xlsx
 ```
+
+### 重复文件查找
+
+```bash
+python file_boss.py dupes ./downloads
+
+# 输出：
+# 发现 3 组重复文件:
+#   [1] MD5: a1b2c3d4... | 大小: 2.15MB | 浪费: 4.30MB
+#       D:/downloads/photo.jpg
+#       D:/downloads/photo (1).jpg
+#       D:/downloads/photo (2).jpg
+```
+
+## 开发背景
+
+日常工作中反复遇到这些需求：
+- 客户发来的照片文件名混乱，需要统一整理
+- 网盘上传有大小限制，需要批量压缩但不损画质
+- 处理的数据格式多样，CSV/Excel/JSON 来回倒
+- 磁盘里一堆重复文件占空间，手动找又费眼
+
+把每个需求写成独立命令，一次安装到处用。
 
 ## 技术栈
 
-Python · Pillow · Pandas · OpenPyXL · MD5 去重
+Python 3.9+ · Pillow · Pandas · OpenPyXL · MD5 去重
